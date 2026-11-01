@@ -1,6 +1,6 @@
 # PRIMO: Panoramic Reconstruction with Integrated Microscopy-Specific Optimization
 
-[![PyPI](https://img.shields.io/pypi/v/primo-stitch)](https://pypi.org/project/primo-stitch/)
+[![PyPI](https://img.shields.io/pypi/v/primo-stitch?cacheSeconds=3600)](https://pypi.org/project/primo-stitch/)
 [![Python](https://img.shields.io/pypi/pyversions/primo-stitch)](https://pypi.org/project/primo-stitch/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
