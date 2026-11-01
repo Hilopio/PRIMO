@@ -15,18 +15,35 @@ across imaging modalities, primarily microscopy. Available on PyPI as
 
 ```bash
 pip install primo-stitch
+# or
+uv pip install primo-stitch
 ```
 
 - Python 3.10–3.14.
-- If you use a GPU, make sure you have a CUDA-enabled PyTorch
-  ([pytorch.org](https://pytorch.org)).
 - Model weights are downloaded on the first run — internet access is required.
+
+### PyTorch with or without GPU
+
+On **Windows with a GPU**, install the CUDA build of PyTorch first:
+
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132
+# or: uv pip install primo-stitch --torch-backend auto
+```
+
+On **Linux without a GPU**, the CPU build skips several GB of CUDA packages:
+
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# or: uv pip install primo-stitch --torch-backend cpu
+```
+
+Other setups need nothing extra.
 
 ## What's new in 0.3.0
 
-- New default matcher: XFeat with a LoMa fallback for the tiles XFeat cannot place.
-  LoMa ships inside the package, nothing extra to install.
-- More accurate alignment out of the box.
+- Added the LoMa matcher; the default is now `xfeat>loma`.
+- Improved alignment accuracy.
 
 ## Command-line usage
 
