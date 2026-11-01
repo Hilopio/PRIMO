@@ -228,3 +228,89 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+---
+
+## LoMa — `primo/_vendor/loma/`
+
+Vendored from the **LoMa** project (inference code only: the matcher, the DaD
+detector and the DeDoDe descriptor; training, losses and benchmarks are left out) —
+https://github.com/davnords/LoMa, commit `5e541b8e39b5e0b2fd7d6b74ced583061a3e805a`.
+Imports were rewritten from `loma.` to `primo._vendor.loma.`; the code is otherwise
+unchanged.
+
+Licensed under the **MIT License**, with two parts under the **Apache License,
+Version 2.0** (full text in the Efficient LoFTR section above):
+
+- the matching transformer in `primo/_vendor/loma/loma.py`, derived from **LightGlue**
+  (https://github.com/cvg/LightGlue);
+- the vision transformer in `primo/_vendor/loma/descriptor/transformer/`, from
+  **DINOv2** (https://github.com/facebookresearch/dinov2), Copyright (c) Meta
+  Platforms, Inc. and affiliates.
+
+Model weights are not bundled; they are downloaded from the upstream projects' release
+pages on first use and are subject to those projects' terms.
+
+```
+MIT License
+
+Copyright (c) 2026 Johan Edstedt
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
+## RoMa — `primo/_vendor/roma/`
+
+Vendored from the **RoMa** project (inference code only) —
+https://github.com/Parskatt/RoMa, commit `77f8d68803526dcddfd9b7a46bc76125bdc25f15`.
+
+Licensed under the **MIT License**, except the vision transformer in
+`primo/_vendor/roma/models/transformer/`, which is from **DINOv2**
+(https://github.com/facebookresearch/dinov2), Copyright (c) Meta Platforms, Inc. and
+affiliates, under the **Apache License, Version 2.0** (full text in the Efficient
+LoFTR section above).
+
+Model weights are not bundled; they are downloaded from the upstream project's release
+pages on first use and are subject to its terms.
+
+```
+MIT License
+
+Copyright (c) 2023 Johan Edstedt
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

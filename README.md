@@ -22,6 +22,12 @@ pip install primo-stitch
   ([pytorch.org](https://pytorch.org)).
 - Model weights are downloaded on the first run — internet access is required.
 
+## What's new in 0.3.0
+
+- New default matcher: XFeat with a LoMa fallback for the tiles XFeat cannot place.
+  LoMa ships inside the package, nothing extra to install.
+- More accurate alignment out of the box.
+
 ## Command-line usage
 
 `primo-stitch` is the main entry point.
@@ -34,13 +40,19 @@ primo-stitch --tile_dir path/to/tiles --output_file panorama.jpg
 primo-stitch \
   --tile_dir path/to/tiles \
   --output_file panorama.png \
-  --matcher "efficient loftr" \
+  --matcher "xfeat>loma" \
   --device cuda:0 \
   --blending_mode full \
-  --inference_size 0.5 \
-  --batch_size 8 \
   --logfile run.log
 ```
+
+Tile file names must carry the tile's grid position, as `R.C` or `rR_cC` anywhere in
+the name (e.g. `r001_c002.png`): only tiles within two rows and two columns of each
+other are matched.
+
+By default tiles are matched with XFeat, and LoMa is called in only for the tiles
+XFeat could not place (`--matcher "xfeat>loma"`). Any ladder `a>b>c` works the same
+way, cheapest first.
 
 ### Options
 
@@ -49,11 +61,11 @@ primo-stitch \
 | `--tile_dir` | *(required)* | Directory with the input tiles |
 | `--output_file` | `panorama.jpg` | Output panorama path (extension may be adjusted, e.g. `.png` when alpha is saved) |
 | `--cache_dir` | `.cache/` | Directory for intermediate results (created automatically, cleaned up after the run) |
-| `--matcher` | `xfeat` | `xfeat` \| `efficient loftr` \| `loftr` |
+| `--matcher` | `xfeat>loma` | a matcher (`xfeat`, `loma`, `efficient loftr`, `loftr`, ...) or a ladder `a>b>c`; `cascade` is the default ladder |
 | `--device` | `cpu` | `cpu`, `cuda`, `cuda:0`, ... |
 | `--blending_mode` | `full` | `collage` — fast paste-over, no correction; `mosaic` — photocorrection + hard seams, no blending; `full` — photocorrection + seams + multiband blending |
-| `--inference_size` | `0.3` | Matcher input scale relative to the original (`0.25`, `0.5`, `1`, ...) |
-| `--batch_size` | `1` | Matcher batch size (higher = faster, more memory) |
+| `--inference_size` | matcher's own (`1` for XFeat) | Matcher input scale relative to the original (`0.25`, `0.5`, `1`, ...); for a ladder, applies to its first matcher |
+| `--batch_size` | matcher's own (`1` for XFeat) | Matcher batch size (higher = faster, more memory); for a ladder, applies to its first matcher |
 | `--save_alpha_channel` / `--no-save_alpha_channel` | off | Save the transparency channel; forces `.png` output in `full` mode |
 | `--logfile` | *(none)* | Write a debug log to this file |
 
@@ -63,10 +75,8 @@ primo-stitch \
 from primo import Matcher, Stitcher
 
 matcher = Matcher(
-    model='xfeat',            # 'xfeat' | 'efficient loftr' | 'loftr'
+    model=['xfeat', 'loma'],  # a ladder, as on the command line; or one name: 'xfeat', 'loma', ...
     device='cuda:0',          # or 'cpu'
-    inference_size=0.5,
-    batch_size=8,
 )
 
 # the alignment device is taken from the matcher
