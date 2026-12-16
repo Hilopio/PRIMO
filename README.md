@@ -67,6 +67,12 @@ For later launches, run only the last line.
 <details>
 <summary><strong>Linux</strong></summary>
 
+On Ubuntu, install the desktop runtime dependency and file picker if missing.
+
+```bash
+sudo apt-get install libsecret-1-0 zenity
+```
+
 If you need uv, run its official installer and reopen your terminal.
 
 ```bash

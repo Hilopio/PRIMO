@@ -60,6 +60,11 @@ jobs:
       - name: Create the desktop shortcut
         if: runner.os == 'Windows'
         run: primo-shortcut
+      - name: Install Linux desktop dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libsecret-1-0 zenity
       - name: Start the desktop client and stitch on each detected device
         run: |
           if [[ "$RUNNER_OS" == Linux ]]; then
