@@ -1,0 +1,69 @@
+name: Desktop GUI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      test_ref:
+        description: Commit of the public GUI check to run against the caller's wheel
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: GUI / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: Hilopio/PRIMO
+          ref: ${{ inputs.test_ref || github.sha }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: "0.10.0"
+          python-version: "3.12"
+          activate-environment: true
+          enable-cache: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        if: inputs.test_ref != ''
+        with:
+          name: primo-wheel
+          path: dist
+      - name: Install PRIMO with GUI dependencies
+        run: |
+          package='primo-stitch[gui]>=0.4.0'
+          if [[ -d dist ]]; then
+            wheels=(dist/*.whl)
+            [[ ${#wheels[@]} == 1 && -f "${wheels[0]}" ]]
+            package="${wheels[0]}[gui]"
+          fi
+          if [[ "$RUNNER_OS" != macOS ]]; then export UV_TORCH_BACKEND=auto; fi
+          uv pip install "$package"
+          uv pip check
+      - name: Create the desktop shortcut
+        if: runner.os == 'Windows'
+        run: primo-shortcut
+      - name: Start the desktop client and stitch on each detected device
+        run: |
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            xvfb-run -a python -u .github/check_gui.py
+          else
+            python -u .github/check_gui.py
+          fi
