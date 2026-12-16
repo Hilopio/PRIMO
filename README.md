@@ -13,6 +13,86 @@ across imaging modalities, primarily microscopy. Available on PyPI as
 
 ## Installation
 
+### Desktop app
+
+Use uv to install PRIMO 0.4.0 or later from PyPI. It downloads Python 3.12 if needed
+and keeps PRIMO and its libraries in `.primo-env` under your home folder.
+Stay online for the first launch and the first panorama so PRIMO can download the
+desktop client and model weights.
+
+<details>
+<summary><strong>Windows (PowerShell)</strong></summary>
+
+If you already have uv, skip this command. Otherwise, install it and open a new PowerShell window.
+
+```powershell
+winget install --id astral-sh.uv -e
+```
+
+Run these three commands once to create the environment, install the app, and add its desktop shortcut.
+
+```powershell
+uv venv --python 3.12 "$HOME\.primo-env"
+uv pip install --python "$HOME\.primo-env\Scripts\python.exe" --torch-backend auto "primo-stitch[gui]>=0.4.0"
+& "$HOME\.primo-env\Scripts\primo-shortcut.exe"
+```
+
+Double-click **PRIMO** on your desktop to open the app. You can use the same shortcut
+for every launch. To recreate it, run just the last command.
+
+</details>
+
+<details>
+<summary><strong>macOS (Apple Silicon)</strong></summary>
+
+If you need uv, run its official installer and reopen your terminal. Other installation
+methods are listed in the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/).
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Run these commands to install and launch PRIMO.
+
+```bash
+uv venv --python 3.12 "$HOME/.primo-env"
+uv pip install --python "$HOME/.primo-env/bin/python" "primo-stitch[gui]>=0.4.0"
+"$HOME/.primo-env/bin/primo-gui"
+```
+
+For later launches, run only the last line.
+
+</details>
+
+<details>
+<summary><strong>Linux</strong></summary>
+
+On Ubuntu, install the desktop libraries and file picker if missing.
+
+```bash
+sudo apt-get install libsecret-1-0 libegl1 libgles2 zenity
+```
+
+If you need uv, run its official installer and reopen your terminal.
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Run these commands to install and launch PRIMO.
+
+```bash
+uv venv --python 3.12 "$HOME/.primo-env"
+uv pip install --python "$HOME/.primo-env/bin/python" --torch-backend auto "primo-stitch[gui]>=0.4.0"
+"$HOME/.primo-env/bin/primo-gui"
+```
+
+For later launches, run only the last line.
+
+</details>
+
+### Library and CLI
+
 ```bash
 pip install primo-stitch
 # or
